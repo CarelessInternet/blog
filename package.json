@@ -22,11 +22,11 @@
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@pagefind/default-ui": "^1.4.0",
     "@resvg/resvg-js": "^2.6.2",
-    "@tailwindcss/vite": "^4.1.18",
+    "@tailwindcss/vite": "^4.2.0",
     "@types/hast": "^3.0.4",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "astro": "^5.17.2",
+    "astro": "^5.17.3",
     "astro-expressive-code": "^0.41.6",
     "color": "^5.0.3",
     "date-fns": "^4.1.0",
@@ -45,12 +45,15 @@
     "rehype-unwrap-images": "^1.0.0",
     "remark-directive": "^4.0.0",
     "remark-math": "^6.0.0",
-    "sanitize-html": "^2.17.0",
+    "sanitize-html": "^2.17.1",
     "satori": "^0.19.2",
     "satori-html": "^0.3.2",
-    "tailwindcss": "^4.1.18",
+    "tailwindcss": "^4.2.0",
     "typescript": "^5.9.3",
     "unified": "^11.0.5"
+  },
+  "patchedDependencies": {
+    "satori-html@0.3.2": "patches/satori-html@0.3.2.patch"
   },
   "devDependencies": {
     "@types/markdown-it": "^14.1.2",

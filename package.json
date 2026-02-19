@@ -52,9 +52,6 @@
     "typescript": "^5.9.3",
     "unified": "^11.0.5"
   },
-  "patchedDependencies": {
-    "satori-html@0.3.2": "patches/satori-html@0.3.2.patch"
-  },
   "devDependencies": {
     "@types/markdown-it": "^14.1.2",
     "@types/sanitize-html": "^2.16.0",
@@ -62,5 +59,8 @@
     "prettier": "3.8.1",
     "prettier-plugin-astro": "0.14.1",
     "sass-embedded": "^1.97.3"
+  },
+  "patchedDependencies": {
+    "satori-html@0.3.2": "patches/satori-html@0.3.2.patch"
   }
 }

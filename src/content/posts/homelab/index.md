@@ -2,14 +2,14 @@
 title: 'My Homelab'
 description: 'What my homelab infrastructure looks like.'
 published: 2025-10-27 16:00:00
-updated: 2026-02-19 00:50:00
+updated: 2026-03-07 22:45:00
 coverImage:
   src: './cover.png'
   alt: 'Raspberry Pi + VPS + Docker'
 tags: ['Homelab', 'Docker', 'Networking', 'Infrastructure', 'VPS', 'VPN']
 ---
 
-# Why?
+## Why?
 
 I have many different services I want to deploy and have full control over. Privacy is becoming more important in a world
 where we are having less of it day by day. Open-source, self-hostable software mitigate this problem, and they are awesome!
@@ -17,7 +17,7 @@ Whether that would be a password manager or a VPN, there needs to be a computer 
 Luckily, I have a spare Raspberry Pi 5 (RPi 5) at home, a cheap Virtual Private Server (VPS) rented from Hetzner, and a domain from INWX.
 I will go through my homelab and how it's set up.
 
-# Architecture
+## Architecture
 
 ![Architecture of the homelab.](./Architecture%202026-02-18.png 'A simplified overview of the architecture.')
 
@@ -27,7 +27,7 @@ including the frontend and all backend services such as databases.
 To self-host a new application, it's as simple as creating a `compose.yaml` file,
 running `docker compose up -d`, and editing the Caddy configuration!
 
-## Reverse Proxying - Caddy
+### Reverse Proxying - Caddy
 
 For reverse proxying to be possible, all of the services expose a Docker network
 which are accessible by Caddy through declaring external networks which are attached to the Caddy container.
@@ -52,7 +52,7 @@ I do not want bots and AI scraping my portfolio, and therefore block those reque
 This is possible by reverse proxying to the Anubis instance first, and when it has confirmed that the visitor
 is not a bot or scraper, it redirects to the portfolio!
 
-## The VPN - Headscale
+### The VPN - Headscale
 
 I figured that since I own a VPS, I may as well install a VPN and self-host it.
 The best one in terms of Docker support and ease of access I found was [Headscale](https://headscale.net/stable/), and it's excellent!
@@ -147,9 +147,9 @@ the VPS' MagicDNS domain name on port 8443:
 In addition, this level of control is also very useful to determine who can SSH to what device.
 I created a similar type of configuration for SSH, so only I can SSH to my own devices on the Virtual Private Network.
 
-Personally, being able to access e.g. my Immich instance via a secure domain like `https://immich.home` or even `https://immich.vpn.pyce.eu` would be ideal, but the former is not practical due to annoying self-signed certificate warnings on browsers, and I haven't figured out how to do the latter in Caddy and Docker without setting `network_mode: host`. I hope to find a solution in the future, but right now it's probably a skill issue on my side.
+Personally, I access e.g. my Immich instance via a custom DNS record like `https://immich.vpn` to avoid having to use the MagicDNS domain and port of the device (e.g. `https://rpi-5.home.vp:2283` 🤮). Sure, you get certificate issues on browsers and phones, but it only takes two clicks to ignore the warning, plus you can install the local Caddy certificate to avoid this annoyance; this approach works well on iOS!
 
-## What to Host Where?
+### What to Host Where?
 
 You may wonder: how do you decide what service to host on the VPS or Raspberry Pi 5 in your homelab?
 It's rather simple, the services which may require **critical and important** storage or are planned for personal usage, are hosted at home.
@@ -163,28 +163,28 @@ which is guaranteed by the VPS. Just look at [status.pyce.eu](https://status.pyc
 What does this setup cost? I will only discuss the monthly payments required and will therefore disregard
 the Raspberry Pi 5's price.
 
-|         Service         |            Price            |
-| :---------------------: | :-------------------------: |
-|  **INWX** (.eu domain)  |  €10.63/year ≈ €0.89/month  |
-| **Hetzner** (CAX11 VPS) |         €4.74/month         |
-|          Total          | ≈ €5.63/month = €67.51/year |
+|         Service         |                  Price                  |
+| :---------------------: | :-------------------------------------: |
+|  **INWX** (.eu domain)  |        €10.63/year ≈ €0.89/month        |
+| **Hetzner** (CAX11 VPS) |        ~€4.74/month~ €5.61/month        |
+|          Total          | ~≈ €5.63/month~ ≈ €6.5/month = €78/year |
 
-Not bad at all! Let's compare it to regular subscriptions in life:
+Not bad at all! Let's compare it to common subscriptions in life:
 
-|  Subscription   |            Price             |
-| :-------------: | :--------------------------: |
-|       Gym       |   ≈ €35/month = €420/year    |
-| Netflix (Basic) |  €9.49/month ≈ €113.88/year  |
-|     Spotify     | ≈ €11.80/month = €141.6/year |
-| YouTube Premium | €12.99/month = €155.88/year  |
-|   Mullvad VPN   |     €5/month = €60/year      |
+|  Subscription   |            Price            |
+| :-------------: | :-------------------------: |
+|       Gym       |    €35/month = €420/year    |
+| Netflix (Basic) | €9.49/month ≈ €113.88/year  |
+|     Spotify     | €11.80/month = €141.6/year  |
+| YouTube Premium | €12.99/month = €155.88/year |
+|   Mullvad VPN   |     €5/month = €60/year     |
 
 Considering you can utilise the VPS to do whatever you'd like, such as stream media or use it as a VPN,
 I'd say the price of a VPS (+ domain) is well worth it! Even if you don't want to purchase a domain,
 you can utilise Dynamic DNS providers to effectively get a free (yet ugly) domain to use.
 Even better, if you only plan to host a few services, a simple mini-PC will last you a long time!
 
-# Conclusion
+## Conclusion
 
 With the exquisite assistance of Docker and Caddy, it's possible to set up many services,
 such as a VPN and website, for you and others to use. The VPN allow private access to applications.
